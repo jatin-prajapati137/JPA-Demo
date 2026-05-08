@@ -1,0 +1,24 @@
+package com.example.jpademo.Service;
+
+import com.example.jpademo.Model.UserClassSpringBoot;
+import com.example.jpademo.Repository.UserRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class UserService {
+    UserRepository userRepository;
+
+    public UserService (UserRepository userRepository){
+        this.userRepository = userRepository;
+    }
+
+    public UserClassSpringBoot createUser(UserClassSpringBoot user) {
+        return userRepository.save(user);
+    }
+
+    public List<UserClassSpringBoot> getAllUser() {
+        return userRepository.findAll();
+    }
+}
